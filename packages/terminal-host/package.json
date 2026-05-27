@@ -1,0 +1,33 @@
+{
+  "name": "@cctv/terminal-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "cctv-terminal-host": "dist/cli.js"
+  },
+  "scripts": {
+    "prebuild": "npm run build -w @cctv/protocol && npm run build -w @cctv/signal-engine",
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "pretypecheck": "npm run build -w @cctv/protocol && npm run build -w @cctv/signal-engine",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build -w @cctv/protocol && npm run build -w @cctv/signal-engine",
+    "test": "vitest run --dir src"
+  },
+  "dependencies": {
+    "@cctv/protocol": "0.1.0",
+    "@cctv/signal-engine": "0.1.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "vitest": "^4.1.7"
+  },
+  "optionalDependencies": {
+    "node-pty": "^1.1.0"
+  }
+}

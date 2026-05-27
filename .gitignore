@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.test-dist/
+.env
+.DS_Store
+*.log
+.logs/
+*.tsbuildinfo
+apps/cctv-rn/android/
+apps/cctv-rn/ios/

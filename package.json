@@ -1,0 +1,35 @@
+{
+  "name": "cctv-codex",
+  "private": true,
+  "description": "A React Native Windows security-monitor wall for supervising local Codex terminal sessions.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mengzili/cctv-codex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mengzili/cctv-codex/issues"
+  },
+  "homepage": "https://github.com/mengzili/cctv-codex#readme",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "host": "npm run dev -w @cctv/terminal-host",
+    "app": "npm run start -w @cctv/cctv-rn",
+    "windows": "npm run windows -w @cctv/cctv-rn"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
